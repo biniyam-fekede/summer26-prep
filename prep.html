@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>30-Day Prep Plan — Agent Intelligence Layer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #09080D;
+    --card: #0F0E16;
+    --card-hover: #141323;
+    --border: #1E1C2C;
+    --border-bright: #2D2A42;
+    --gold: #C9A74D;
+    --gold-dim: #7A6128;
+    --blue: #4D8CF0;
+    --blue-dim: #1A3566;
+    --green: #4EC994;
+    --green-dim: #1A4D35;
+    --orange: #E87040;
+    --orange-dim: #4D2415;
+    --purple: #9B72CF;
+    --purple-dim: #3B2460;
+    --text: #E2DFF0;
+    --muted: #6E6A90;
+    --faint: #2A2840;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(9,8,13,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+  }
+
+  .header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    gap: 24px;
+  }
+
+  .header-brand {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .week-nav {
+    display: flex;
+    gap: 4px;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .wn-btn {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .wn-btn:hover { color: var(--text); border-color: var(--border-bright); background: var(--faint); }
+  .wn-btn.active { color: var(--gold); border-color: var(--gold-dim); background: rgba(201,167,77,0.08); }
+
+  .header-counter {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 80px 40px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: end;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(40px, 5vw, 68px);
+    line-height: 1.05;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 480px;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+
+  .stat-card:nth-child(1)::after { background: var(--gold); }
+  .stat-card:nth-child(2)::after { background: var(--blue); }
+  .stat-card:nth-child(3)::after { background: var(--green); }
+  .stat-card:nth-child(4)::after { background: var(--purple); }
+
+  .stat-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 48px;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-card:nth-child(1) .stat-number { color: var(--gold); }
+  .stat-card:nth-child(2) .stat-number { color: var(--blue); }
+  .stat-card:nth-child(3) .stat-number { color: var(--green); }
+  .stat-card:nth-child(4) .stat-number { color: var(--purple); }
+
+  .stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-strip {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px 48px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .progress-dots {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+
+  .pdot {
+    flex: 1;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--faint);
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .pdot.w1 { background: var(--gold-dim); }
+  .pdot.w2 { background: var(--blue-dim); }
+  .pdot.w3 { background: var(--green-dim); }
+  .pdot.w4 { background: var(--orange-dim); }
+
+  .pdot:hover { transform: scaleY(2); }
+
+  .progress-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── WEEK SECTION ── */
+  .week-section {
+    display: none;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .week-section.visible { display: block; }
+
+  .week-header {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    margin-bottom: 48px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .week-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 96px;
+    line-height: 1;
+    opacity: 0.08;
+    color: var(--text);
+    position: relative;
+    top: 12px;
+  }
+
+  .week-info { flex: 1; }
+
+  .week-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .week-tag .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+
+  .w1 .dot { background: var(--gold); }
+  .w2 .dot { background: var(--blue); }
+  .w3 .dot { background: var(--green); }
+  .w4 .dot { background: var(--orange); }
+
+  .week-title-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .week-goal {
+    font-size: 13px;
+    color: var(--muted);
+    max-width: 600px;
+  }
+
+  .week-days-count {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+  }
+
+  /* ── DAY GRID ── */
+  .days-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 16px;
+  }
+
+  /* ── DAY CARD ── */
+  .day-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    animation: fadeInUp 0.4s ease both;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .day-card:hover {
+    border-color: var(--border-bright);
+    transform: translateY(-2px);
+    background: var(--card-hover);
+  }
+
+  .day-card-header {
+    padding: 16px 20px 12px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .day-num-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  .day-num-badge span {
+    font-size: 22px;
+    font-family: 'DM Serif Display', serif;
+    display: block;
+    line-height: 1;
+    color: var(--text);
+    margin-top: 4px;
+  }
+
+  .day-title-group { flex: 1; }
+
+  .day-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+
+  .day-theme {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .day-card-body { padding: 0; }
+
+  .block {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+
+  .block:last-child { border-bottom: none; }
+
+  .block-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding-top: 1px;
+  }
+
+  .block-label .hour {
+    font-size: 16px;
+    font-family: 'DM Serif Display', serif;
+    letter-spacing: 0;
+  }
+
+  .block-label .type { opacity: 0.6; }
+
+  .block-read .block-label { color: var(--blue); }
+  .block-build .block-label { color: var(--green); }
+  .block-write .block-label { color: var(--orange); }
+  .block-llm .block-label { color: var(--purple); }
+
+  .block-read { border-left: 2px solid var(--blue-dim); }
+  .block-build { border-left: 2px solid var(--green-dim); }
+  .block-write { border-left: 2px solid var(--orange-dim); }
+  .block-llm { border-left: 2px solid var(--purple-dim); background: rgba(155,114,207,0.04); }
+
+  .block-content {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .block-llm .block-content {
+    font-family: 'Space Mono', monospace;
+    font-size: 10.5px;
+    color: #9B7ECC;
+    line-height: 1.7;
+    font-style: italic;
+  }
+
+  /* ── ROUTINE SECTION ── */
+  .routine-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+
+  .routine-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .routine-card-header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .routine-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .routine-card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .routine-card-body { padding: 16px 24px 20px; }
+
+  .routine-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 10px;
+    align-items: flex-start;
+  }
+
+  .routine-item:last-child { margin-bottom: 0; }
+
+  .routine-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--muted);
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+
+  .routine-text {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .routine-text strong { color: var(--text); font-weight: 600; }
+
+  .code-block {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 12px 16px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--green);
+    line-height: 1.8;
+    margin-top: 12px;
+  }
+
+  .code-block .comment { color: var(--muted); }
+
+  /* ── DELIVERABLE ── */
+  .deliverable-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 32px 40px;
+    margin-top: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .deliverable-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--blue), var(--green), var(--purple));
+  }
+
+  .deliverable-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  .deliverable-subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  .deliverable-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+  }
+
+  .deliverable-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+
+  .deliverable-check {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--green-dim);
+    border: 1px solid var(--green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .deliverable-check::after {
+    content: '✓';
+    font-size: 9px;
+    color: var(--green);
+  }
+
+  .deliverable-item-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  /* ── THESIS ── */
+  .thesis-card {
+    margin-top: 24px;
+    background: rgba(201,167,77,0.06);
+    border: 1px solid var(--gold-dim);
+    border-radius: 6px;
+    padding: 28px 32px;
+  }
+
+  .thesis-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .thesis-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    line-height: 1.5;
+    color: var(--text);
+    font-style: italic;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+  }
+
+  footer p {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+
+  /* ── UTILITY ── */
+  .tag {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    margin-bottom: 6px;
+  }
+
+  .tag-gold { background: rgba(201,167,77,0.15); color: var(--gold); }
+  .tag-blue { background: rgba(77,140,240,0.15); color: var(--blue); }
+  .tag-green { background: rgba(78,201,148,0.15); color: var(--green); }
+  .tag-orange { background: rgba(232,112,64,0.15); color: var(--orange); }
+
+  .separator {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    margin: 48px 0;
+  }
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; padding: 40px 20px 40px; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+    .days-grid { grid-template-columns: 1fr; }
+    .week-section, .progress-strip { padding-left: 20px; padding-right: 20px; }
+    .header-inner { padding: 0; }
+    header { padding: 0 20px; }
+    footer { padding: 24px 20px; flex-direction: column; gap: 12px; text-align: center; }
+    .week-number { font-size: 64px; }
+    .week-nav { gap: 3px; overflow-x: auto; padding-bottom: 4px; }
+    .wn-btn { padding: 5px 10px; font-size: 9px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-brand">Agent Intelligence Layer — Summer 2026</div>
+    <nav class="week-nav">
+      <button class="wn-btn active" onclick="showWeek('w1',this)">W1 — Foundations</button>
+      <button class="wn-btn" onclick="showWeek('w2',this)">W2 — Data Model</button>
+      <button class="wn-btn" onclick="showWeek('w3',this)">W3 — Prototype</button>
+      <button class="wn-btn" onclick="showWeek('w4',this)">W4 — Polish</button>
+      <button class="wn-btn" onclick="showWeek('routine',this)">Work Routine</button>
+    </nav>
+    <div class="header-counter">30 days · 60 hours</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow">30-Day Intensive Preparation Plan</div>
+    <h1 class="hero-title">Turn raw telemetry into<br><em>agent intelligence.</em></h1>
+    <p class="hero-subtitle">Two focused hours every day. By day 30, you walk into Adobe with a working prototype, a mental model built from real code, and the vocabulary to have expert conversations from day one.</p>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="stat-number">30</div>
+      <div class="stat-label">Days of prep</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">60</div>
+      <div class="stat-label">Hours total</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">4</div>
+      <div class="stat-label">Features built</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">1</div>
+      <div class="stat-label">Working prototype</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRESS DOTS -->
+<div class="progress-strip">
+  <div class="progress-dots" id="progressDots"></div>
+  <div class="progress-labels">
+    <span>Day 1</span>
+    <span>Week 1 — Foundations</span>
+    <span>Week 2 — Data</span>
+    <span>Week 3 — Build</span>
+    <span>Week 4 — Polish</span>
+    <span>Day 30</span>
+  </div>
+</div>
+
+<!-- ═══════════════ WEEK 1 ═══════════════ -->
+<section id="w1" class="week-section visible">
+  <div class="week-header w1">
+    <div class="week-number">01</div>
+    <div class="week-info">
+      <div class="week-tag"><span class="dot"></span>Week One</div>
+      <div class="week-title-text">Understand the Project & LLM Observability</div>
+      <div class="week-goal">Goal: By Day 7 you understand LLM gateway telemetry, can generate and parse real call logs, have built an ingestion pipeline, and can explain the core problem from memory.</div>
+    </div>
+    <div class="week-days-count"><span style="font-family:'DM Serif Display',serif;font-size:32px;color:var(--gold)">7</span><br>days</div>
+  </div>
+
+  <div class="days-grid" id="w1-grid"></div>
+</section>
+
+<!-- ═══════════════ WEEK 2 ═══════════════ -->
+<section id="w2" class="week-section">
+  <div class="week-header w2">
+    <div class="week-number">02</div>
+    <div class="week-info">
+      <div class="week-tag"><span class="dot"></span>Week Two</div>
+      <div class="week-title-text">Data Modeling & Cost Attribution</div>
+      <div class="week-goal">Goal: By Day 14 you have a complete schema, a working DuckDB pipeline, and three recommendation features producing structured JSON output.</div>
+    </div>
+    <div class="week-days-count"><span style="font-family:'DM Serif Display',serif;font-size:32px;color:var(--blue)">7</span><br>days</div>
+  </div>
+
+  <div class="days-grid" id="w2-grid"></div>
+</section>
+
+<!-- ═══════════════ WEEK 3 ═══════════════ -->
+<section id="w3" class="week-section">
+  <div class="week-header w3">
+    <div class="week-number">03</div>
+    <div class="week-info">
+      <div class="week-tag"><span class="dot"></span>Week Three</div>
+      <div class="week-title-text">Build the Prototype End-to-End</div>
+      <div class="week-goal">Goal: By Day 21 you have a clean CLI pipeline, a structured recommendation engine, a working dashboard, and a 3-minute demo script ready to run.</div>
+    </div>
+    <div class="week-days-count"><span style="font-family:'DM Serif Display',serif;font-size:32px;color:var(--green)">7</span><br>days</div>
+  </div>
+
+  <div class="days-grid" id="w3-grid"></div>
+</section>
+
+<!-- ═══════════════ WEEK 4 ═══════════════ -->
+<section id="w4" class="week-section">
+  <div class="week-header w4">
+    <div class="week-number">04</div>
+    <div class="week-info">
+      <div class="week-tag"><span class="dot"></span>Week Four</div>
+      <div class="week-title-text">Polish, Position & Prepare</div>
+      <div class="week-goal">Goal: By Day 30 your prototype is documented, tested, demo-ready, and you've written the pre-internship email to Dibyo. You walk in as someone who already built the thing.</div>
+    </div>
+    <div class="week-days-count"><span style="font-family:'DM Serif Display',serif;font-size:32px;color:var(--orange)">9</span><br>days</div>
+  </div>
+
+  <div class="days-grid" id="w4-grid"></div>
+
+  <!-- DELIVERABLES -->
+  <div class="deliverable-section">
+    <div class="deliverable-title">Your Day 30 Deliverable</div>
+    <div class="deliverable-subtitle">A local mini Agent Intelligence Layer — enough to show up as someone who already understands the shape of the work.</div>
+    <div class="deliverable-grid">
+      <div class="deliverable-item"><div class="deliverable-check"></div><div class="deliverable-item-text">Fake LLM Gateway logs</div></div>
+      <div class="deliverable-item"><div class="deliverable-check"></div><div class="deliverable-item-text">Ingestion pipeline</div></div>
+      <div class="deliverable-item"><div class="deliverable-check"></div><div class="deliverable-item-text">Enriched agent schema</div></div>
+      <div class="deliverable-item"><div class="deliverable-check"></div><div class="deliverable-item-text">Cost per conversation</div></div>
+      <div class="deliverable-item"><div class="deliverable-check"></div><div class="deliverable-item-text">Unused tool detection</div></div>
+      <div class="deliverable-item"><div class="deliverable-check"></div><div class="deliverable-item-text">Model downgrade feature</div></div>
+      <div class="deliverable-item"><div class="deliverable-check"></div><div class="deliverable-item-text">Context growth analysis</div></div>
+      <div class="deliverable-item"><div class="deliverable-check"></div><div class="deliverable-item-text">JSON recommendation output</div></div>
+      <div class="deliverable-item"><div class="deliverable-check"></div><div class="deliverable-item-text">Dashboard or report</div></div>
+      <div class="deliverable-item"><div class="deliverable-check"></div><div class="deliverable-item-text">Design doc written</div></div>
+      <div class="deliverable-item"><div class="deliverable-check"></div><div class="deliverable-item-text">Demo script ready</div></div>
+      <div class="deliverable-item"><div class="deliverable-check"></div><div class="deliverable-item-text">Email to Dibyo sent</div></div>
+    </div>
+    <div class="thesis-card">
+      <div class="thesis-label">Your internship thesis</div>
+      <div class="thesis-text">"I know how to turn messy LLM usage data into reliable engineering recommendations that save money, reduce waste, and help teams build better agents."</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ ROUTINE ═══════════════ -->
+<section id="routine" class="week-section">
+  <div class="week-header" style="border-bottom-color: var(--border)">
+    <div class="week-number" style="opacity:0.05">OS</div>
+    <div class="week-info">
+      <div class="week-tag" style="color:var(--gold)"><span style="width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block"></span>&nbsp;&nbsp;Operating System</div>
+      <div class="week-title-text">Your Internship Work Routine</div>
+      <div class="week-goal">A daily system for studying now and operating at Adobe from May 25. Structure your sessions, use LLMs correctly, communicate like a senior engineer.</div>
+    </div>
+  </div>
+
+  <div class="routine-grid">
+
+    <div class="routine-card">
+      <div class="routine-card-header">
+        <div class="routine-icon" style="background:rgba(201,167,77,0.15)">⏱</div>
+        <div>
+          <div class="routine-card-title">Daily 2-Hour Study Block</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">Same structure every single day</div>
+        </div>
+      </div>
+      <div class="routine-card-body">
+        <div class="routine-item"><div class="routine-dot" style="background:var(--blue)"></div><div class="routine-text"><strong>30 min — Read.</strong> One doc, paper, brief section, or blog. Single source. Read it fully.</div></div>
+        <div class="routine-item"><div class="routine-dot" style="background:var(--green)"></div><div class="routine-text"><strong>60 min — Build.</strong> Code one small piece of the prototype. If you can't demo it, it's not done.</div></div>
+        <div class="routine-item"><div class="routine-dot" style="background:var(--orange)"></div><div class="routine-text"><strong>20 min — Write.</strong> What you learned, the tradeoffs, one question for the team.</div></div>
+        <div class="routine-item"><div class="routine-dot" style="background:var(--purple)"></div><div class="routine-text"><strong>10 min — LLM review.</strong> Ask Claude to review your understanding, code, or design and generate 3 sharper questions.</div></div>
+      </div>
+    </div>
+
+    <div class="routine-card">
+      <div class="routine-card-header">
+        <div class="routine-icon" style="background:rgba(78,201,148,0.15)">🌅</div>
+        <div>
+          <div class="routine-card-title">Morning Ritual (15 min)</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">Before opening your laptop</div>
+        </div>
+      </div>
+      <div class="routine-card-body">
+        <div class="routine-item"><div class="routine-dot"></div><div class="routine-text">What did I learn yesterday?</div></div>
+        <div class="routine-item"><div class="routine-dot"></div><div class="routine-text">What am I building today?</div></div>
+        <div class="routine-item"><div class="routine-dot"></div><div class="routine-text">What is blocked?</div></div>
+        <div class="routine-item"><div class="routine-dot"></div><div class="routine-text">What question should I ask my mentor?</div></div>
+        <div class="code-block">
+          <span class="comment"># Write these in a physical notebook.</span><br>
+          <span class="comment"># Not in Notion. Not on your phone.</span><br>
+          <span class="comment"># Physical forces clarity.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="routine-card">
+      <div class="routine-card-header">
+        <div class="routine-icon" style="background:rgba(155,114,207,0.15)">🤖</div>
+        <div>
+          <div class="routine-card-title">How to Use LLMs Correctly</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">Senior engineer on call — not a code generator</div>
+        </div>
+      </div>
+      <div class="routine-card-body">
+        <div class="routine-item"><div class="routine-dot" style="background:var(--purple)"></div><div class="routine-text"><strong>Before coding:</strong> "Here is my proposed design. Act as a staff engineer and find what breaks at scale."</div></div>
+        <div class="routine-item"><div class="routine-dot" style="background:var(--purple)"></div><div class="routine-text"><strong>During coding:</strong> "Here is my code. Find edge cases and bugs. Do not rewrite unless needed."</div></div>
+        <div class="routine-item"><div class="routine-dot" style="background:var(--purple)"></div><div class="routine-text"><strong>After coding:</strong> "What would you test before showing this to a real team?"</div></div>
+        <div class="routine-item"><div class="routine-dot" style="background:var(--purple)"></div><div class="routine-text"><strong>Before meetings:</strong> "Turn these notes into a 60-second intern update with decisions, blockers, and next steps."</div></div>
+        <div class="routine-item"><div class="routine-dot" style="background:var(--purple)"></div><div class="routine-text"><strong>For recommendations:</strong> "Use only the JSON evidence below. Do not invent numbers, teams, or causes."</div></div>
+      </div>
+    </div>
+
+    <div class="routine-card">
+      <div class="routine-card-header">
+        <div class="routine-icon" style="background:rgba(232,112,64,0.15)">📬</div>
+        <div>
+          <div class="routine-card-title">Weekly Update Template</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">Send every Friday. This gets you remembered.</div>
+        </div>
+      </div>
+      <div class="routine-card-body">
+        <div class="code-block">
+          <span style="color:var(--gold)">Subject:</span> Weekly update — Agent Intelligence Layer<br><br>
+          This week I focused on <span style="color:var(--text)">[theme]</span>.<br><br>
+          <span style="color:var(--gold)">Shipped:</span><br>
+          — Built <span style="color:var(--text)">[thing]</span><br>
+          — Validated <span style="color:var(--text)">[thing]</span><br><br>
+          <span style="color:var(--gold)">Key learning:</span><br>
+          — <span style="color:var(--text)">[short insight]</span><br><br>
+          <span style="color:var(--gold)">Risks / blockers:</span><br>
+          — <span style="color:var(--text)">[specific blocker]</span><br><br>
+          <span style="color:var(--gold)">Next week:</span><br>
+          — <span style="color:var(--text)">[specific plan]</span><br><br>
+          <span style="color:var(--gold)">Decision needed:</span><br>
+          — <span style="color:var(--text)">[question]</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="routine-card">
+      <div class="routine-card-header">
+        <div class="routine-icon" style="background:rgba(77,140,240,0.15)">🎯</div>
+        <div>
+          <div class="routine-card-title">During Meetings</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">Listen for five specific signals</div>
+        </div>
+      </div>
+      <div class="routine-card-body">
+        <div class="routine-item"><div class="routine-dot" style="background:var(--blue)"></div><div class="routine-text">What does the team <strong>actually care about</strong>?</div></div>
+        <div class="routine-item"><div class="routine-dot" style="background:var(--blue)"></div><div class="routine-text">What are they <strong>afraid of</strong>?</div></div>
+        <div class="routine-item"><div class="routine-dot" style="background:var(--blue)"></div><div class="routine-text">What <strong>data already exists</strong>? Who owns it?</div></div>
+        <div class="routine-item"><div class="routine-dot" style="background:var(--blue)"></div><div class="routine-text">What would make this <strong>demo actually useful</strong>?</div></div>
+        <div class="routine-item"><div class="routine-dot" style="background:var(--blue)"></div><div class="routine-text">What is the <strong>real success metric</strong> — not the stated one?</div></div>
+      </div>
+    </div>
+
+    <div class="routine-card">
+      <div class="routine-card-header">
+        <div class="routine-icon" style="background:rgba(201,167,77,0.15)">🌙</div>
+        <div>
+          <div class="routine-card-title">End of Day Close</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">5 minutes. Non-negotiable.</div>
+        </div>
+      </div>
+      <div class="routine-card-body">
+        <div class="code-block">
+          Today I learned...<br>
+          Today I built...<br>
+          The main risk is...<br>
+          Tomorrow I will...<br>
+          Question for mentor...
+        </div>
+        <div class="routine-item" style="margin-top:14px"><div class="routine-dot"></div><div class="routine-text">Write tomorrow's first task at the top of your scratch file before closing the laptop. Start tomorrow in flow, not confusion.</div></div>
+        <div class="routine-item"><div class="routine-dot"></div><div class="routine-text">The 20-minute rule: if you're stuck for 20+ minutes on something that requires another person — stop, write a precise Slack message, move to a different task.</div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>Agent Intelligence Layer — 30-Day Prep Plan — Summer 2026</p>
+  <p>2 hours/day · 4 weeks · 1 prototype · 0 excuses</p>
+</footer>
+
+<script>
+const days = {
+  w1: [
+    {
+      num: 1, title: "Project Brief Deep Dive", theme: "Understand the mission",
+      read: "Read the full Agent Intelligence Layer project brief. Focus: what data exists today (model, tokens, latency, team, key, cost at call level), what is missing (agent structure — sessions, turns, tool calls), and what would make this successful.",
+      build: "Create your project folder:\nagent-intelligence-layer/\n  data/ notebooks/ src/ docs/ dashboard/\nWrite a one-page summary: What is the problem? What data exists? What is missing? What does success look like?",
+      write: "Answer: What is the difference between call-level observability and agent-level intelligence? Why does the gap matter for teams spending money on LLM inference?",
+      llm: "Explain this project like I am a new intern who just read the brief. Then explain it like I am the engineer responsible for productionizing it. What are the hidden technical risks not mentioned in the brief?"
+    },
+    {
+      num: 2, title: "LiteLLM Gateway Basics", theme: "Virtual keys and spend tracking",
+      read: "Read LiteLLM virtual keys and spend tracking docs. Understand: how the proxy routes calls, how virtual keys track spend per team, what metadata is captured on each request. This is Adobe's LLM Gateway stack.",
+      build: "Create fake LLM call logs in Python — generate 500 records with: timestamp, team, virtual_key, model, input_tokens, output_tokens, cost_usd, latency_ms. Save as JSONL. Make the data realistic — vary tokens, costs, and models across teams.",
+      write: "What is the difference between: cost per call / cost per user / cost per team / cost per conversation / cost per successful task? Why does each level of attribution matter differently?",
+      llm: "Here is a sample LiteLLM call log: [paste one record]. What fields are missing that I would need to group calls into agent sessions and conversations? What is the minimum metadata Adobe should require teams to tag on every request?"
+    },
+    {
+      num: 3, title: "Agent Traces and Tool Calls", theme: "LangSmith-style observability",
+      read: "Read LangSmith tracing/observability docs. Understand: what a trace is, what a span is, how tool calls appear in traces, how conversation turns are structured. This is the agent structure your project needs to recover from flat logs.",
+      build: "Extend your fake logs with agent fields: conversation_id, turn_id, agent_name, tools_defined (array), tools_invoked (array). Generate 100 multi-turn conversations. Make some tools defined but never invoked — this is your unused tool detection training data.",
+      write: "Why are raw LLM call logs not enough for agent intelligence? Write 5 specific questions you cannot answer from call-level data alone that you could answer with agent-level data.",
+      llm: "Given this enriched agent log: [paste record]. What analytics become possible that weren't possible from the raw gateway log? What is the minimum agent context a team must provide to enable cost-per-task analysis?"
+    },
+    {
+      num: 4, title: "OpenTelemetry and GenAI Conventions", theme: "Standard field names",
+      read: "Read OpenTelemetry semantic conventions for GenAI (opentelemetry.io/docs/specs/semconv/gen-ai/). Read all defined attributes: gen_ai.system, gen_ai.request.model, gen_ai.usage.input_tokens, gen_ai.usage.output_tokens, tool names, agent tracing. These are your column names.",
+      build: "Create a field mapping document: raw gateway field → OTel-standard name. Example: model → gen_ai.request.model, input_tokens → gen_ai.usage.input_tokens. Rename all fields in your fake logs to use OTel conventions. Update your generator script.",
+      write: "What metadata should Adobe require teams to tag on every gateway request? Think about: team identification, agent name, conversation grouping, workflow type, environment (dev/prod). What is the minimum viable tagging scheme?",
+      llm: "Here is my current log schema: [paste fields]. Map each field to the closest OpenTelemetry GenAI semantic convention. For fields with no OTel equivalent, suggest a naming convention that is consistent with the OTel style. Flag any fields I should rename for clarity."
+    },
+    {
+      num: 5, title: "S3 Logs and Athena Basics", theme: "Data lake architecture",
+      read: "Read AWS Athena/S3 log querying basics. Understand: how S3 key prefixes work as partitions, why partitioning by date and team reduces scan cost, how Athena runs SQL directly against S3 JSON/Parquet. This is how Adobe's gateway logs are almost certainly stored.",
+      build: "Save your fake logs as partitioned JSONL files: data/raw/date=2026-05-01/team=workfront/logs.jsonl — one file per team per day. Write a Python script that reads all files matching a date range and team filter. Practice the partitioned read pattern you'll use at Adobe.",
+      write: "Why partition by date and team rather than by conversation_id or agent_name? What is the difference between high-cardinality and low-cardinality partition keys? What breaks at scale if you partition wrong?",
+      llm: "Here is my S3 partition structure: [describe it]. Review this like a data engineer who has seen this go wrong in production. What partition strategy would you recommend for a system that needs to query by: date range, team, agent name, and model? What are the tradeoffs?"
+    },
+    {
+      num: 6, title: "Build the First Ingestion Script", theme: "Raw logs → enriched records",
+      read: "Review your day 1-5 work. Understand: what fields you have, what transformations are needed, what the output schema should be. Read Python json module docs and pandas read_json. Understand JSONL format.",
+      build: "Python ingestion script: read JSONL logs → validate required fields → normalize field names to OTel conventions → group calls by conversation_id → write enriched records to data/processed/. Output schema: team, agent, conversation_id, total_tokens, total_cost_usd, model, turns_count, tools_defined, tools_invoked.",
+      write: "What breaks if conversation_ids are missing from 30% of logs? Write 5 specific things that would fail downstream. What should your ingestion script do when it encounters a log record with no conversation_id?",
+      llm: "Here is my ingestion script: [paste code]. Find bugs, edge cases, and bad assumptions. Specifically: what happens when tools_defined is null? What happens when two conversations have the same ID from different teams? Do not rewrite unless needed — just identify the problems."
+    },
+    {
+      num: 7, title: "Week 1 Review — Build the Mini Demo", theme: "Weekly consolidation",
+      read: "Re-read your one-page project summary from Day 1. What do you understand now that you didn't then? What has changed? What is still unclear? Your week 2 priorities should emerge from this review.",
+      build: "Run your full pipeline: python generate_fake_logs.py → python ingest_logs.py → python summarize_costs.py. Output: cost by team, cost by agent, total token usage. Debug until it runs clean. This is your Day 7 demo — a running pipeline end to end.",
+      write: "Write a one-page weekly memo: What I learned / What I built / What I still don't understand / 5 questions for Cristian or Dibyo on day one. Make the questions specific — not 'how does the gateway work' but 'does the gateway log tool definitions in full or truncated?'",
+      llm: "Here are my 5 questions for my Adobe mentors: [paste questions]. Sharpen each one. A good question can be answered in one conversation and proves you've done homework. A bad question is vague or answerable by reading the docs. Rate mine and rewrite the weak ones."
+    }
+  ],
+  w2: [
+    {
+      num: 8, title: "Design the Hierarchy", theme: "Team → Agent → Conversation → Turn → Tool → Invocation",
+      read: "Read the project brief section on cost attribution hierarchy. The full chain is: Team → Agent → Conversation → Turn → Tool Call → LLM Invocation. Read Langfuse schema docs (docs.langfuse.com/docs/tracing). Understand traces, observations, sessions. This is your data model blueprint.",
+      build: "Create docs/schema.md. Define 5 tables: llm_invocations, agent_conversations, agent_turns, tool_usage, recommendations. For each table: column name, type, nullable?, description, example value. Every column needs all five. No shortcuts.",
+      write: "Which fields are required vs. optional? If conversation_id is missing, what features break? If tools_defined is missing, which recommendations are impossible? Map each field to the features it enables.",
+      llm: "Here is my schema design: [paste tables]. Review it like a senior data engineer. What fields are missing? What will be slow to query at 10M rows? What is over-engineered for a prototype? What would Langfuse do differently for the tool_usage table specifically?"
+    },
+    {
+      num: 9, title: "Load and Query with DuckDB", theme: "Local analytics at prototype speed",
+      read: "Read DuckDB getting started guide (duckdb.org/docs). Understand: why DuckDB is ideal for local JSON/Parquet analytics, how to CREATE TABLE from JSON files, basic SQL syntax differences from Postgres. Read the JSON reading docs specifically.",
+      build: "Load your JSONL files into DuckDB. Run: SELECT team, SUM(cost_usd) FROM llm_invocations GROUP BY team. Then: SELECT conversation_id, SUM(cost_usd), SUM(input_tokens + output_tokens) FROM llm_invocations GROUP BY conversation_id ORDER BY 2 DESC LIMIT 20. Verify results look right.",
+      write: "Why is local DuckDB good for prototyping even if Adobe uses S3 + Athena in production? What would you need to change to swap DuckDB for Athena? What stays exactly the same? Write the migration checklist.",
+      llm: "Here are my DuckDB queries: [paste SQL]. Rewrite them to also work in Athena/Presto SQL. What syntax differences would break? What functions are DuckDB-specific? How would I abstract the storage layer so the same queries work on both?"
+    },
+    {
+      num: 10, title: "Feature 1 — Cost Per Conversation", theme: "The baseline intelligence feature",
+      read: "Read AWS Cost Anomaly Detection docs — 'how it works' section. Understand: dynamic baselines vs static thresholds, minimum history windows before firing, root cause ranking by dollar impact. This is your recommendation engine design blueprint.",
+      build: "Implement cost per conversation: for each conversation calculate total cost, compare to agent median, flag outliers. Output JSON: {type: 'high_cost_conversation', team, agent, conversation_id, cost_usd, severity: 'high'|'medium', reason: 'Cost is 4.3x above agent median'}. Severity: high = 3x+, medium = 2-3x.",
+      write: "What is a fair threshold? Top 5%? 2x median? 3 standard deviations? Write the case for each approach. Which is most actionable for an engineering team? Which produces the fewest false positives? Pick one and defend it.",
+      llm: "Here are my top 5 high-cost conversation recommendations: [paste JSON]. Role-play as the Workfront engineering team seeing these for the first time. Which would you act on? Which would you dismiss? What one additional field in each recommendation would make them immediately actionable?"
+    },
+    {
+      num: 11, title: "Feature 2 — Unused Tool Detection", theme: "Wasted tokens on every call",
+      read: "Read the project brief section on unused tool detection. Understand: agents define 10-20 tools but invoke a small subset. Every unused tool definition adds tokens to EVERY call. Read Helicone's GitHub for how they parse tool definitions from request payloads.",
+      build: "For each agent: calculate tools_defined_count, tools_invoked_count, unused_tools (list), estimated_wasted_tokens (unused tools × avg_token_cost_per_tool_def × call_count), estimated_wasted_cost. Flag agents where unused_tools > 30% of defined tools. Minimum 50 sessions before flagging.",
+      write: "Why is unused tool detection a useful and easy-to-explain recommendation? Write the one-paragraph explanation you'd give to an engineering manager who doesn't know what token costs are. What is the simplest action a team can take to resolve it?",
+      llm: "Here is my unused tool detection output: [paste JSON]. For each flagged agent: is the estimated wasted cost calculation correct? Is the recommendation text clear enough that an engineer would know what to do? Rewrite the recommended_action field for each to be a single specific sentence."
+    },
+    {
+      num: 12, title: "Feature 3 — Context Window Growth", theme: "Detecting runaway token accumulation",
+      read: "Read the project brief section on context window growth analysis. Read Anthropic's docs on how messages accumulate in multi-turn conversations. Understand: in turn N, the request contains ALL previous turns — context grows linearly and can hit limits or cause unexpected costs.",
+      build: "For each conversation: calculate token count per turn, growth_rate turn-over-turn, flag if input_tokens increased more than 50% over any 3-turn window. Output: conversation_id, max_growth_rate, flagged_turn, current_tokens, projected_limit_hit_turn. Use SQL window functions with LAG.",
+      write: "If context window growth is flagged, what are the 3 engineering solutions a team could implement? Write: summarization approach, truncation approach, and retrieval approach. What are the tradeoffs of each? When is each appropriate?",
+      llm: "Here is my context growth detection SQL: [paste query]. Review for correctness. What edge cases does this miss — for example, conversations where context grows slowly but never fast? What is the right way to flag a conversation that will hit the context limit in 5 more turns at its current growth rate?"
+    },
+    {
+      num: 13, title: "Feature 4 — Model Downgrade Opportunities", theme: "Matching model to task complexity",
+      read: "Read the project brief section on model downgrade opportunities. Understand: short prompts, simple output, no tool invocations, low latency requirement are complexity signals. Read Helicone's blog on model routing. Complexity proxies are behavioral, not semantic.",
+      build: "Rule-based detector: IF input_tokens < 1000 AND output_tokens < 300 AND tools_invoked == 0 AND model is expensive → suggest cheaper model. Calculate: pct_calls_downgrade_eligible, estimated_weekly_savings. Output Recommendation JSON with confidence: low/medium/high based on sample_size.",
+      write: "How do you avoid false positives? List 5 scenarios where a 'simple' call by token count is NOT safe to downgrade: safety-critical flows, customer-facing tone requirements, multi-step reasoning that happens to be short, etc. How would you flag these as exceptions?",
+      llm: "Here is my model downgrade recommendation: [paste JSON]. Role-play as an AEM engineer. What questions would you ask before acting on this? What would make you trust or distrust the 'simple call' classification? What one signal would most increase your confidence that downgrading is safe?"
+    },
+    {
+      num: 14, title: "Week 2 Review — Recommendation Framework", theme: "Build the framework doc",
+      read: "Re-read all 4 feature specs you built this week. Look for patterns: what signals do they share? What thresholds are arbitrary vs. principled? What documentation is missing that a new engineer would need to understand each feature?",
+      build: "Your recommendation engine now produces 4 features. Write docs/recommendation_framework.md for each: Signal / Detection logic / Estimated impact formula / Confidence calculation / False-positive risks / Recommended action. Each feature gets one structured page.",
+      write: "Which of your 4 features would you show a design partner team first and why? Which needs the most refinement before it's ready for real data? What is the most likely failure mode of each when run on Adobe's actual gateway logs?",
+      llm: "Here is my recommendation framework doc: [paste]. A design partner team at Adobe — ACPC, AEM, or Workfront — will read this. What questions would they immediately ask? What assumptions am I making about their workflows that might be wrong? What would make them say 'this recommendation is actually useful'?"
+    }
+  ],
+  w3: [
+    {
+      num: 15, title: "Turn Scripts Into a Clean Pipeline", theme: "Prototype to production shape",
+      read: "Read Python packaging basics: how to structure src/ as a module, how to use argparse for CLIs, how to add __init__.py files. Read the project brief section on hands-on implementation — it says the prototype should be demo-ready.",
+      build: "Restructure into: src/ingest.py, src/enrich.py, src/recommend.py, src/storage.py, src/cli.py. CLI: python -m src.cli ingest data/raw → python -m src.cli recommend → python -m src.cli report --team workfront. Each command should work independently and fail with clear error messages.",
+      write: "What should be configurable vs hardcoded? Write a config.yaml: min_sessions_before_recommend, cost_threshold_high, model_pricing, partition_scheme. Why is configuration important when moving from dev to stage to production?",
+      llm: "Here is my CLI structure: [paste code]. Review it like an engineer who will have to maintain this after I leave. What is unclear? What would break if someone ran it with missing data? What one-line help text would you write for each command?"
+    },
+    {
+      num: 16, title: "Structured Recommendation Output", theme: "Consistent JSON schema for all consumers",
+      read: "Read the project brief section on structured output. It says the engine should produce JSON for at least two features, and that dashboards, Slack digests, and APIs all consume the same output. Understand why a single output format matters for downstream consumers.",
+      build: "Define and implement a standard Recommendation schema: recommendation_id, team, agent, type, severity, confidence (0-1), estimated_monthly_savings_usd, evidence (dict with raw numbers), recommended_action (one specific sentence), created_at. All 4 features must produce this exact schema.",
+      write: "Why does consistency in recommendation output matter if dashboards, Slack digests, and APIs all consume it? Write the argument for a single shared schema vs. feature-specific schemas. What breaks if each feature has its own format?",
+      llm: "Here is my standard recommendation schema: [paste]. Review it from the perspective of 3 different consumers: 1) a Grafana dashboard, 2) a weekly Slack digest, 3) an API that teams can query. What fields does each consumer need that the others don't? What is the minimal schema that works for all three?"
+    },
+    {
+      num: 17, title: "Dashboard Prototype", theme: "Making numbers visible",
+      read: "Read Streamlit getting started (streamlit.io/docs) — 30 minutes is enough to build a basic dashboard. Or use plain HTML + Chart.js if you prefer. Read the project brief section on visualization — it says to consider building on LiteLLM's existing dashboard.",
+      build: "Build a Streamlit or HTML dashboard with: total spend (this week vs last week), cost per team bar chart, cost per agent table sortable by cost, most expensive conversations (top 10), top 3 recommendations with estimated savings, total projected monthly savings. Run it locally.",
+      write: "What would an engineering manager care about vs. what an engineer debugging their agent would care about? Design two different dashboard views for two different audiences. What are the 3 most important numbers for each?",
+      llm: "Here is my dashboard layout: [describe or paste code]. Review it from two perspectives: a VP who sees it for 30 seconds in a meeting, and an engineer who uses it to debug their agent every morning. What is wrong with trying to serve both audiences on one screen?"
+    },
+    {
+      num: 18, title: "Team Report Generator", theme: "The weekly digest",
+      read: "Read the project brief section on delivery surfaces. Understand the options: dashboard, structured report, Slack digest, API. Read Slack Block Kit docs (api.slack.com/block-kit). A Slack message that arrives in a team channel where engineers already work is more likely to be acted on than a dashboard they have to visit.",
+      build: "Generate a Markdown weekly report: Week N Agent Intelligence Report — [Team]. Sections: 1. Total spend + WoW change. 2. Cost per conversation (top 5). 3. Top 3 waste patterns with dollar estimates. 4. Recommended actions (specific, one sentence each). 5. Next week projection. Make it feel like a human wrote it.",
+      write: "How do you make a report feel human rather than like a data dump? Write the same finding two ways: as a raw number and as a human sentence. Example: '$420 wasted on unused tools' vs 'The support_triage_agent defines 12 tools but consistently invokes only 2 — removing the unused 10 would save $420/month.'",
+      llm: "Here is my weekly report for team Workfront: [paste]. Rewrite it so it reads like it was written by a thoughtful senior engineer, not generated by a script. Keep all the numbers exact. Change the framing, tone, and structure to drive action rather than just inform."
+    },
+    {
+      num: 19, title: "Add LLM-Assisted Analysis Safely", theme: "Use AI to explain, not to invent",
+      read: "Read the project brief section on best use of LLMs. Critical rule: the LLM should not invent numbers. It should only summarize provided JSON evidence. LLMs are good for explanation and prioritization — rules and SQL calculate the numbers.",
+      build: "Build a function: generate_recommendation_narrative(recommendation_json) → string. System prompt: 'You are generating an engineering recommendation from telemetry. Use ONLY the JSON evidence below. Do not invent costs, teams, or causes.' Test: verify the narrative contains no numbers not present in the input JSON. Add an assertion that checks this.",
+      write: "What are the failure modes of using an LLM to generate recommendations? What happens when the model hallucinates a number or invents a cause? How do you build a system where the LLM can only narrate, never calculate? Write the guardrails.",
+      llm: "Here is a recommendation with LLM-generated narrative: [paste]. Fact-check every claim in the narrative against the evidence JSON. Flag any number or claim in the narrative that is not directly supported by the JSON. This is your quality assurance process."
+    },
+    {
+      num: 20, title: "Evaluation and False Positives", theme: "Making recommendations trustworthy",
+      read: "Read the project brief: 'for each feature, document what signal is detected, how the recommendation is generated, how confidence/impact is estimated, and how false positives are avoided.' False positives are the trust killer. One wrong recommendation and a team ignores the whole system.",
+      build: "Add labels to your fake recommendation test cases: true_positive, false_positive, needs_human_review. Create 5 specific false positive scenarios: unused tool that is needed for a rare emergency path / cheap model recommendation on a safety-critical flow / high context growth that is expected in a long research task. Make your system handle each correctly.",
+      write: "Why do recommendation engines need both confidence scores and evidence fields? Write the argument: a recommendation with confidence=0.3 and full evidence is more valuable than a recommendation with confidence=0.9 and no evidence. Why?",
+      llm: "Here are 3 recommendations my system flagged as true positives: [paste]. Here are 2 it should have flagged as false positives but didn't: [paste]. For each false positive, diagnose the root cause: wrong threshold, bad signal proxy, data quality issue, or fundamental flaw in the detection logic? Propose the specific fix."
+    },
+    {
+      num: 21, title: "Week 3 Review — Full End-to-End Demo", theme: "Run it clean, explain it clearly",
+      read: "Read the project brief section on the 4-step hands-on implementation: deploy → validate ingest → run sample queries → document what was built. Your demo must cover all four. Re-read the recommended phases section. Where are you relative to the 'implement (development)' phase?",
+      build: "Run the full pipeline clean: generate logs → ingest → enrich → recommend → dashboard/report. Fix every error. Time it. Document any step that takes more than 30 seconds — that's a performance issue to flag. Output: 4 recommendation types, dashboard running, markdown report generated.",
+      write: "Write a 3-minute demo script: 1) Here is the raw problem. 2) Here is the data model. 3) Here are the recommendations. 4) Here is why this saves money. 5) Here is what I would improve next. Practice saying it out loud. Time yourself. Cut anything over 3 minutes.",
+      llm: "Here is my 3-minute demo script: [paste]. Review it as if you are a senior engineer watching an intern present for the first time. What would you find impressive? What would you find weak? What one change would make the biggest difference to how it lands?"
+    }
+  ],
+  w4: [
+    {
+      num: 22, title: "Enterprise LLM Cost Control", theme: "Request tags and budget limits",
+      read: "Read LiteLLM spend tracking, virtual keys, request tags, and budget/rate-limit docs. Understand: how teams tag requests for custom tracking, how budget alerts work, how per-key and per-team limits are enforced. This is the infrastructure your intelligence layer sits on top of.",
+      build: "Add request tags to your fake logs: request_tags: ['env:dev', 'agent:support_triage', 'workflow:ticket_creation']. Update your ingestion pipeline to parse and store tags. Update your cost per conversation query to filter by tag. Tags become your additional grouping dimension for recommendations.",
+      write: "What tags would you ask Adobe teams to add to every request? Design a minimal tagging scheme: 3-5 tags that unlock the most analytics value with the least friction for engineering teams to adopt. What format should they follow?",
+      llm: "Here is my proposed tagging scheme for Adobe LLM Gateway requests: [paste]. Review it as an engineer who has to adopt it on their team. What tags would you skip because they're too much work? What tags would you add that I'm missing? What format is easiest to parse in downstream analytics?"
+    },
+    {
+      num: 23, title: "Design Partner Thinking", theme: "What would ACPC actually use?",
+      read: "Re-read the project brief section on design partners: ACPC, AEM, Workfront. Read the brief's suggestion: 'get real feedback on whether the outputs are useful.' Understand: a recommendation that nobody acts on is worthless. The design partner's reaction is the only quality metric that matters.",
+      build: "Create a design partner interview guide: 5 questions for each partner type. Questions to answer: What agent workflow costs you the most? Do you know your cost per completed task? Which tools are always included in your prompts? Have you ever downgraded models for simple tasks? What recommendation would you actually act on?",
+      write: "What makes a recommendation actionable? Write 3 criteria. Test each of your 4 features against them. Rate each feature on all 3 criteria. Which feature would you show a design partner first? Which needs the most work before it's ready to show anyone?",
+      llm: "I am preparing to show my recommendations prototype to ACPC — an Adobe product team. Here are my top 3 recommendations: [paste]. Role-play as an ACPC engineer. What is your first reaction to each? What would you do with recommendation #1? What would make you ignore recommendation #2?"
+    },
+    {
+      num: 24, title: "Architecture Diagram", theme: "The full picture on one page",
+      read: "Read the project brief section on architecture. Read about S3 + Athena vs. OLAP stores vs. LiteLLM DB tradeoffs. Re-read the brief's suggested phases: Discovery → Design → Implement (development) → Stage / Production. Understand where your prototype fits in the full picture.",
+      build: "Draw the full architecture: S3 Gateway Logs → Ingestion Job → Enrichment Layer → Agent-Level Tables → Recommendation Engine → Dashboard / Report / API. Use draw.io, Excalidraw, or just ASCII in a markdown file. Include: data flow arrows, storage choices, and the 3 tradeoffs for each major decision.",
+      write: "Write tradeoffs for each storage option: S3 + Athena (simple, cheap, slower queries), OLAP store like DuckDB/ClickHouse (fast analytics, more operational complexity), LiteLLM DB direct (convenient, but may not fit long-term analytics). Which would you recommend for the prototype? For production?",
+      llm: "Here is my architecture diagram description: [describe it]. Review it like a staff engineer at Adobe who has to approve this design. What is over-engineered for a prototype? What is under-engineered and will break in production? What one architectural decision would you push back on hardest?"
+    },
+    {
+      num: 25, title: "Production Concerns", theme: "What breaks at scale",
+      read: "Read S3 partitioning and data lake layout best practices. Key rule: avoid high-cardinality partitions like user_id or conversation_id — use low-cardinality like date, region, team. Read about schema evolution: what happens when Adobe teams start adding new fields to their logs.",
+      build: "Add a config file: storage.partition_by: [date, team], recommendations.min_confidence: 0.75, recommendations.min_estimated_savings_usd: 50. Write a schema validation function: if a required field is missing from a log record, log it and skip — never crash. Test with 5% of records missing conversation_id.",
+      write: "What can go wrong in production? Write a risk list: bad logs / missing IDs / schema drift / PII in logs / wrong cost calculation / recommendation spam / stale data / team gaming the tags. For each risk: what is the mitigation? What is the signal that tells you it's happening?",
+      llm: "Here is my production risk list: [paste]. For each risk, rate it: likelihood (high/medium/low) × impact (high/medium/low). Which two risks would you prioritize mitigating first? What monitoring or alerting would tell you a risk has materialized before a team reports it?"
+    },
+    {
+      num: 26, title: "Write the Tests", theme: "Trust the output before showing anyone",
+      read: "Read pytest basics (docs.pytest.org). Understand: unit tests vs integration tests, fixtures, parametrize, assert statements. Read the project brief: 'implement at least two intelligence features end-to-end' — end-to-end means tested, not just coded.",
+      build: "Write pytest tests: test_cost_per_conversation / test_unused_tool_detection / test_model_downgrade_detection / test_context_growth_detection / test_missing_conversation_id_handling / test_recommendation_schema_compliance / test_false_positive_scenarios (5 cases). All tests must pass before you show this to anyone.",
+      write: "What would you test before showing this to a real team? Write the acceptance criteria: what must be true for the prototype to be 'demo-ready'? Think about: data correctness, recommendation quality, schema compliance, error handling, and performance.",
+      llm: "Here are my tests: [paste]. Find 3 test cases I'm missing that a senior engineer would immediately write. Focus on: edge cases in cost calculation, unusual tool invocation patterns, and what happens when all calls in a conversation use different models. Write the test code for each missing case."
+    },
+    {
+      num: 27, title: "Write the README", theme: "Documentation is a deliverable",
+      read: "Read the project brief section on documentation. Your handoff doc is what determines whether your work continues after you leave Adobe. Read 2-3 excellent open source READMEs for inspiration — Langfuse's GitHub, Helicone's GitHub, or DuckDB's. Notice what they include and why.",
+      build: "Write README.md: What this prototype does (2 paragraphs) / How to run it (step by step, assumes nothing) / Data model (table descriptions with example queries) / Recommendation types (one paragraph each with example output) / Known limitations (honest, specific, 5-6 items) / Future work (prioritized list, estimate effort for each).",
+      write: "Write it for two audiences: a manager reading it in 2 minutes, and an engineer picking it up in January knowing nothing. What are the 3 most important things each audience needs to understand? How do you serve both in one document?",
+      llm: "Here is my README: [paste]. Review it as if you are a new engineer joining Adobe in Q3 and this is the first document you read about the Agent Intelligence Layer. What is unclear? What assumption does it make that you'd have to ask a human to clarify? What one section would you expand?"
+    },
+    {
+      num: 28, title: "Final Demo Polish", theme: "5 minutes that tell the whole story",
+      read: "Re-read your Day 21 demo script. What has changed since then? What features are stronger? What limitations are clearer? Read the project brief one more time — does your prototype address everything in the 'outcomes we want' section?",
+      build: "Create your 5-minute demo flow: 1) Show fake raw gateway logs. 2) Show enriched agent records. 3) Show cost per conversation output. 4) Show unused tool recommendation with dollar figure. 5) Show model downgrade recommendation. 6) Show dashboard or report. 7) Explain what changes when running on real Adobe data.",
+      write: "Practice the demo out loud 3 times. Time it. Record yourself on the third run. Watch it back. What do you stumble on? What needs a cleaner transition? What number do you want on screen when you say 'this saves Adobe money'?",
+      llm: "Here is my final demo script: [paste]. Review it as if you are watching a 5-minute intern demo and deciding whether this person gets a return offer. What is the strongest moment? What is the weakest? What one change would you make to the opening sentence to immediately capture attention?"
+    },
+    {
+      num: 29, title: "Write the Pre-Internship Email to Dibyo", theme: "The highest-leverage 30 minutes of prep",
+      read: "Re-read your Day 7 questions for mentors. Update them based on everything you've learned in the past 3 weeks. You now know enough to ask specific, technical questions that prove you've done homework — not generic questions that prove you haven't.",
+      build: "Write and send the email to Dibyo. Structure: 1 sentence intro. 2 sentences on what you built locally. 3 specific technical questions (example: 'Are tool definitions in tools[] logged in full or truncated in S3?'). Request 15 minutes in week 1 to look at 2-3 real log samples together. Maximum 150 words. Send it.",
+      write: "Your 5 specific technical questions for week 1 at Adobe. Each question must: prove you've read the LiteLLM docs, be answerable in one conversation, and reveal information you genuinely need to validate your schema. Bad: 'How does the gateway work?' Good: 'Does the gateway capture tool invocations in response payloads or only in request payloads?'",
+      llm: "Write me a 150-word email to Dibyo at Adobe. I'm an intern starting in one week. I've built a local prototype of the Agent Intelligence Layer, ran LiteLLM proxy locally to understand its log format, and have 3 specific technical questions about the S3 schema. The email should be confident, specific, and close with a request for 15 minutes in week 1 to review real log samples."
+    },
+    {
+      num: 30, title: "Final Review — Clean Repo and Mental Inventory", theme: "Walk in knowing what you know",
+      read: "Don't read anything new today. Re-read your Day 1 one-page project summary. Re-read your Day 14 recommendation framework. Re-read your README. Measure how far you've come. Your Day 30 mental model should feel completely different from Day 1.",
+      build: "Push everything to a private GitHub repo with a clean README. Set up your dev environment so you can explain every installed package. Write docs/prep_packet.md: project_summary / schema / recommendation_framework / demo_script / known_limitations / open_questions. This is your day-one reference.",
+      write: "Write your 3+3: 3 strongest hypotheses about Adobe's S3 logs (e.g. 'tool definitions are logged in full because LiteLLM captures full request payloads'). 3 biggest technical unknowns. 3 most important questions for week 1. Each should be specific enough to be proven right or wrong in one conversation.",
+      llm: "Tomorrow I start my Adobe internship. Here are my 3 hypotheses, 3 unknowns, and 3 week-1 questions: [paste]. Sharpen each one. A good hypothesis is falsifiable. A good unknown is specific enough to ask about. A good week-1 question proves expertise and unlocks information you need. Rate mine and rewrite the weak ones."
+    }
+  ]
+};
+
+function buildDayCard(day, weekClass) {
+  const delayMs = (day.num % 7) * 60;
+  return `
+    <div class="day-card" style="animation-delay:${delayMs}ms">
+      <div class="day-card-header">
+        <div class="day-num-badge">Day<span>${day.num}</span></div>
+        <div class="day-title-group">
+          <div class="day-title">${day.title}</div>
+          <div class="day-theme">${day.theme}</div>
+        </div>
+      </div>
+      <div class="day-card-body">
+        <div class="block block-read">
+          <div class="block-label"><span class="hour">H1</span><span class="type">Read</span></div>
+          <div class="block-content">${day.read.replace(/\n/g,'<br>')}</div>
+        </div>
+        <div class="block block-build">
+          <div class="block-label"><span class="hour">H2</span><span class="type">Build</span></div>
+          <div class="block-content">${day.build.replace(/\n/g,'<br>')}</div>
+        </div>
+        <div class="block block-write">
+          <div class="block-label"><span class="hour">✍</span><span class="type">Write</span></div>
+          <div class="block-content">${day.write}</div>
+        </div>
+        <div class="block block-llm">
+          <div class="block-label"><span class="hour">AI</span><span class="type">Prompt</span></div>
+          <div class="block-content">"${day.llm}"</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+// Render all day grids
+['w1','w2','w3','w4'].forEach(week => {
+  const grid = document.getElementById(week + '-grid');
+  if (grid) {
+    grid.innerHTML = days[week].map(d => buildDayCard(d, week)).join('');
+  }
+});
+
+// Build progress dots
+const dotContainer = document.getElementById('progressDots');
+const allDays = [...days.w1, ...days.w2, ...days.w3, ...days.w4];
+allDays.forEach((d, i) => {
+  const week = i < 7 ? 'w1' : i < 14 ? 'w2' : i < 21 ? 'w3' : 'w4';
+  const dot = document.createElement('div');
+  dot.className = `pdot ${week}`;
+  dot.title = `Day ${d.num}: ${d.title}`;
+  dotContainer.appendChild(dot);
+});
+
+// Tab navigation
+function showWeek(id, btn) {
+  document.querySelectorAll('.week-section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.wn-btn').forEach(b => b.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) { el.classList.add('visible'); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
